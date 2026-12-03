@@ -1,0 +1,26 @@
+groups:
+  - name: monitoring-stack
+    rules:
+      - alert: MonitoringTargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Monitoring target {{ $labels.job }} is unavailable"
+
+      - alert: HealthProbeFailed
+        expr: probe_success{job="blackbox"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Health probe failed for {{ $labels.instance }}"
+
+      - alert: HealthProbeSlow
+        expr: probe_duration_seconds{job="blackbox"} > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Health probe for {{ $labels.instance }} exceeds 500ms"
