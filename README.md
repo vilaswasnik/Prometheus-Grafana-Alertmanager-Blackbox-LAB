@@ -9,14 +9,22 @@ A small, self-contained monitoring stack. It runs only these four services; ther
 
 ## Start
 
-Set a password in your shell, then start the services:
+Clone the repository, enter it, and run:
+
+```bash
+./setup.sh
+```
+
+The setup script creates a unique Grafana admin password in `.env` on the first run, starts the services with Docker or Podman Compose, and waits for all health endpoints. `.env` is ignored by Git and is not stored in the repository.
+
+You can start the stack manually with Docker Compose instead:
 
 ```bash
 export GRAFANA_ADMIN_PASSWORD='replace-this-with-a-unique-password'
 docker compose up -d
 ```
 
-For Podman, use `podman compose up -d` if a Compose provider is installed. The password is supplied through the environment and is not stored in this repository.
+For Podman, use `podman compose up -d` if a Compose provider is installed.
 
 All web interfaces bind to localhost:
 
